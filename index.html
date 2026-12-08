@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24151e">
+  <meta name="description" content="A birthday letter for Isha, with all my love.">
+  <title>Happy Birthday, Isha ♡</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./photos.js" defer></script>
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="monogram" href="#top" aria-label="For Isha, back to top">I<span>♡</span></a>
+    <nav aria-label="Birthday page"><a href="#letter">The letter</a><a id="memories-link" href="#memories" hidden>Our memories</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="birthday-title">
+      <div class="hero-copy">
+        <p class="eyebrow">With all my love</p>
+        <h1 id="birthday-title">Happy birthday,<br><em>Isha.</em></h1>
+        <p class="intro">Your first birthday as my wife. My first chance to write you a birthday letter as your husband.</p>
+        <a class="button primary" href="#letter">Read my letter <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="portrait">
+        <div class="portrait-window" id="portrait">
+          <div class="cover-art" aria-hidden="true"><span>♡</span></div>
+        </div>
+        <figcaption>For my beautiful wife <span aria-hidden="true">✧</span></figcaption>
+      </figure>
+    </section>
+    <section class="letter-section" id="letter" aria-labelledby="letter-title">
+      <article class="letter">
+        <p class="eyebrow">A birthday letter</p>
+        <h2 id="letter-title">My dearest Isha,</h2>
+        <p>I get to call you my wife now, and I still smile every time I say it. Today I get to say something new, too. Happy birthday, my love. The first of many I’ll get to say as your husband.</p>
+        <p>I hope this year gives you plenty of reasons to laugh until you can’t finish your sentence, slow mornings when you need them, and the time to do the things that make you feel most like yourself. I’m so happy I get to be beside you for it all.</p>
+        <p>I love you. Happy birthday, babe.</p>
+        <p class="signature">Always yours,<br>Your husband</p>
+      </article>
+    </section>
+    <section class="memories" id="memories" aria-labelledby="memories-title" hidden>
+      <h2 id="memories-title">A little album of us</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+    <section class="wish" aria-labelledby="wish-title">
+      <div class="candle" id="candle" aria-hidden="true"><span class="flame"></span></div>
+      <h2 id="wish-title">Make a wish, babe.</h2>
+      <button class="button primary" id="wish-button" type="button">Blow out the candle</button>
+      <p id="wish-message" role="status"></p>
+      <div id="confetti" aria-hidden="true"></div>
+    </section>
+  </main>
+  <footer>Made with love for Isha <span aria-hidden="true">♡</span></footer>
+  <dialog id="lightbox" aria-label="Photo viewer">
+    <div class="lightbox-top"><output id="photo-index"></output><button id="close-photo" type="button" aria-label="Close photo">×</button></div>
+    <img id="full-photo" alt="">
+    <p id="photo-caption"></p>
+    <div class="lightbox-nav"><button id="previous-photo" type="button" aria-label="Previous photo">←</button><button id="next-photo" type="button" aria-label="Next photo">→</button></div>
+  </dialog>
+</body>
+</html>
