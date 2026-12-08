@@ -405,14 +405,14 @@ dialog button:hover { background: #f4e9d725; }
 }
 
 .leo {
-  --leo-docked: clamp(5.15rem, 8vw, 6.4rem);
+  --leo-docked: clamp(5.85rem, 8.5vw, 7.1rem);
   position: fixed; z-index: 4; top: clamp(6.45rem, 14vh, 9rem); left: var(--gutter);
-  width: clamp(6.25rem, 11vw, 9.65rem);
+  width: clamp(7.45rem, 12.3vw, 11rem);
   transition: top .85s var(--ease), left .85s var(--ease), width .85s var(--ease);
 }
 .leo.is-following {
   width: var(--leo-docked);
-  top: calc(100dvh - 8.6rem - env(safe-area-inset-bottom));
+  top: calc(100dvh - 9.35rem - env(safe-area-inset-bottom));
   left: calc(100% - var(--leo-docked) - max(.8rem, env(safe-area-inset-right)));
 
 }
@@ -458,7 +458,7 @@ dialog button:hover { background: #f4e9d725; }
 }
 .leo-balloons i:nth-child(3)::after { rotate: 38deg; }
 .leo-puppy {
-  position: absolute; width: 59%; aspect-ratio: 326 / 440; bottom: -6%; left: 21%;
+  position: absolute; width: 62%; aspect-ratio: 326 / 440; bottom: -6%; left: 19%;
   z-index: 2; filter: drop-shadow(0 4px 6px #1d070c88);
 }
 .leo-puppy img { display: block; width: 100%; height: auto; }
