@@ -69,20 +69,30 @@ async function soundEngine() {
   return audioContext;
 }
 
-async function playPop() {
+async function playPop(celebration = false) {
   if (microphone) return;
   try {
     const audio = await soundEngine();
     if (!audio) return;
-    const length = Math.floor(audio.sampleRate * .17);
-    const buffer = audio.createBuffer(1, length, audio.sampleRate);
-    const wave = buffer.getChannelData(0);
-    for (let i = 0; i < length; i += 1) {
-      wave[i] = (Math.random() * 2 - 1) * Math.exp(-i / (length * .09));
-    }
+    const hits = celebration ? [0, .12, .27] : [0];
+    const length = Math.ceil(audio.sampleRate * (hits.at(-1) + .24));
+    const buffer = audio.createBuffer(2, length, audio.sampleRate);
+    const channels = [buffer.getChannelData(0), buffer.getChannelData(1)];
+    hits.forEach((delay, index) => {
+      const start = Math.round(delay * audio.sampleRate);
+      const pan = index % 2 === 0 ? 0 : 1;
+      for (let i = start; i < Math.min(length, start + audio.sampleRate * .22); i += 1) {
+        const time = (i - start) / audio.sampleRate;
+        const crack = (Math.random() * 2 - 1) * Math.exp(-time * 48);
+        const thump = Math.sin(2 * Math.PI * (93 * time - 110 * time * time)) * Math.exp(-time * 34);
+        const pop = (crack * .73 + thump * .38) * Math.min(1, time * 470);
+        channels[pan][i] += pop;
+        channels[1 - pan][i] += pop * .58;
+      }
+    });
     const source = audio.createBufferSource();
     const gain = audio.createGain();
-    gain.gain.value = .19;
+    gain.gain.value = celebration ? .44 : .19;
     source.buffer = buffer;
     source.connect(gain).connect(audio.destination);
     source.start();
@@ -117,10 +127,10 @@ function blowOut() {
   smoke.className = 'candle-smoke';
   smoke.addEventListener('animationend', () => smoke.remove(), { once: true });
   if (!reducedMotion.matches) confetti.append(smoke);
-  burst(19, 76, 34);
-  burst(81, 76, 34);
+  burst(13, 75, 39);
+  burst(87, 75, 39);
   burst(50, 24, 37, .86);
-  playPop();
+  playPop(true);
 }
 
 wishButton.addEventListener('click', blowOut);
@@ -211,42 +221,25 @@ window.addEventListener('pagehide', () => {
 
 const veilContainer = document.querySelector('#bridal-veil');
 const replayVeil = document.querySelector('#replay-veil');
-const charm = document.querySelector('#letter-charm');
-let ornamentModule;
-function loadOrnaments() {
-  ornamentModule ||= import('./veil-3d.js');
-  return ornamentModule;
-}
-
 activateNear(veilContainer, async () => {
   try {
-    const { createBridalVeil } = await loadOrnaments();
+    const { createBridalVeil } = await import('./veil-3d.js');
     const veil = createBridalVeil(veilContainer);
     const updateReplay = () => { replayVeil.hidden = reducedMotion.matches; };
     updateReplay();
     reducedMotion.addEventListener('change', updateReplay);
     replayVeil.addEventListener('click', () => veil.replay());
+    if ('IntersectionObserver' in window) {
+      let leftTop = false;
+      const observer = new IntersectionObserver(([entry]) => {
+        const atTop = entry.intersectionRatio >= .75;
+        if (atTop && leftTop && !reducedMotion.matches) veil.replay();
+        leftTop = !atTop;
+      }, { threshold: .75 });
+      observer.observe(document.querySelector('#top'));
+    }
   } catch {
     // Keep the photo and CSS gradient on devices without WebGL.
-  }
-});
-
-const chapterHearts = document.querySelector('#chapter-hearts');
-activateNear(chapterHearts, async () => {
-  try {
-    const { createFloatingHearts } = await loadScene();
-    createFloatingHearts(chapterHearts, true);
-  } catch {
-    // Chapter content is available without WebGL.
-  }
-});
-
-activateNear(charm, async () => {
-  try {
-    const { createHeartCharm } = await loadOrnaments();
-    createHeartCharm(charm);
-  } catch {
-    // The letter link uses a static heart when WebGL is unavailable.
   }
 });
 

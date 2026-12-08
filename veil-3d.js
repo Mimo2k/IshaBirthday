@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.min.js';
-import { addLights, makeView, outlineHeart } from './birthday-3d.js';
+import { addLights, makeView, rosePetalGeometry } from './birthday-3d.js';
 
 const clothVertex = /* glsl */ `
   uniform float time;
@@ -44,7 +44,7 @@ const clothFragment = /* glsl */ `
     float weft = 0.5 + 0.5 * sin(uv.y * 940.0);
     float grain = mix(warp * weft, 0.25, smoothstep(0.001, 0.0035, max(fwidth(uv.x), fwidth(uv.y))));
     float glow = 0.5 + 0.5 * sin(uv.x * 6.9 - time * 0.72);
-    vec3 red = mix(vec3(0.19, 0.015, 0.036), vec3(0.88, 0.12, 0.13), crease);
+    vec3 red = mix(vec3(0.19, 0.015, 0.036), vec3(0.73, 0.15, 0.17), crease);
     red += (rib * 0.013 + grain * 0.018 + glow * 0.046) * vec3(1.0, 0.42, 0.35);
 
     float p = uv.x * 70.0;
@@ -61,31 +61,10 @@ const clothFragment = /* glsl */ `
       smoothstep(0.058, 0.11, uv.y) * (0.28 + glow * 0.66);
     float gold = clamp(max(stitch * 0.58, braid * 0.75) + cords * 0.85 + sequin * 0.75, 0.0, 1.0);
     vec3 gilding = mix(vec3(0.62, 0.31, 0.10), vec3(1.0, 0.87, 0.56), 0.34 + 0.55 * glow);
-    float alpha = (0.53 + crease * 0.16 - lift * 0.08) * smoothstep(0.0, 0.004, uv.y);
+    float alpha = (0.34 + crease * 0.12 - lift * 0.075) * smoothstep(0.0, 0.004, uv.y);
     gl_FragColor = vec4(mix(red, gilding, gold), mix(alpha, 0.96, gold));
   }
 `;
-
-function rosePetal() {
-  const geometry = new THREE.PlaneGeometry(1, 1, 10, 12);
-  const positions = geometry.attributes.position;
-  const uv = geometry.attributes.uv;
-  const colors = [];
-  const red = new THREE.Color(0xca172b);
-  const blush = new THREE.Color(0xffa2ae);
-  for (let index = 0; index < positions.count; index += 1) {
-    const u = uv.getX(index) * 2 - 1;
-    const v = uv.getY(index);
-    const width = Math.pow(Math.sin(v * 2.72), .85) * (.95 + .08 * u);
-    const rim = Math.abs(u) ** 2 * .15 + Math.sin(v * Math.PI) * .16;
-    positions.setXYZ(index, u * width * .5 + v * v * .10, v - .5, rim + .18 * v ** 4);
-    const color = red.clone().lerp(blush, .13 + .38 * v ** 2 + .29 * Math.abs(u) ** 4);
-    colors.push(color.r, color.g, color.b);
-  }
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  geometry.computeVertexNormals();
-  return geometry;
-}
 
 export function createBridalVeil(container) {
   const scene = new THREE.Scene();
@@ -104,9 +83,9 @@ export function createBridalVeil(container) {
   scene.add(cloth);
 
   const petals = [];
-  const petalGeometry = rosePetal();
+  const petalGeometry = rosePetalGeometry(0xad1630, 0xffb5bf);
   const petalMaterial = new THREE.MeshPhysicalMaterial({
-    vertexColors: true, side: THREE.DoubleSide, roughness: .62, sheen: 1,
+    vertexColors: true, side: THREE.DoubleSide, roughness: .58, sheen: .87,
     sheenColor: 0xee7990, sheenRoughness: .65, transparent: true, opacity: .83,
   });
   for (let index = 0; index < 19; index += 1) {
@@ -141,13 +120,13 @@ export function createBridalVeil(container) {
       petal.visible = !reduced;
       const travel = ((time * (.04 + (index % 3) * .007) + index * .271) % 1);
       const side = index % 2 === 0 ? -1 : 1;
-      const edge = .29 + (index % 7) * .035;
+      const edge = .32 + (index % 7) * .029;
       petal.position.set(side * width * edge + Math.sin(time * .91 + index) * .29,
         (.59 - travel * 1.17) * height, .24 + index * .025);
       petal.rotation.set(time * (.56 + (index % 3) * .12) + index, time * .68 + index * .74,
         side * time * .59 + index);
       const fade = Math.min(1, travel * 13, (1 - travel) * 13);
-      petal.scale.setScalar((.07 + (index % 5) * .039) * fade);
+      petal.scale.setScalar((.085 + (index % 5) * .045) * fade);
     });
   });
   container.classList.add('has-3d');
@@ -157,38 +136,4 @@ export function createBridalVeil(container) {
       view.invalidate();
     },
   };
-}
-
-export function createHeartCharm(container) {
-  const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera();
-  camera.position.set(0, .38, 6);
-  camera.lookAt(0, 0, 0);
-  addLights(scene);
-  const gold = new THREE.MeshPhysicalMaterial({ color: 0xf2ba67, roughness: .2, metalness: .42, clearcoat: .85 });
-  const roseGold = new THREE.MeshPhysicalMaterial({ color: 0xeb9b8d, roughness: .25, metalness: .39, clearcoat: .7 });
-  const charm = new THREE.Group();
-  const frame = new THREE.Mesh(new THREE.TorusGeometry(.76, .025, 12, 88), gold);
-  charm.add(frame);
-  const rings = new THREE.Group();
-  const first = outlineHeart(gold, .64, -.12, .06, .045);
-  const second = outlineHeart(roseGold, .54, .18, -.08, -.04);
-  first.rotation.y = -.38;
-  second.rotation.y = .52;
-  rings.add(first, second);
-  charm.add(rings);
-  const bead = new THREE.SphereGeometry(.035, 12, 8);
-  for (let index = 0; index < 16; index += 1) {
-    const beadMesh = new THREE.Mesh(bead, index % 4 === 0 ? roseGold : gold);
-    const angle = index / 16 * Math.PI * 2;
-    beadMesh.position.set(Math.cos(angle) * .76, Math.sin(angle) * .76, .018);
-    charm.add(beadMesh);
-  }
-  scene.add(charm);
-  makeView(container, scene, camera, 1.9, 1.9, (time, reduced) => {
-    charm.rotation.x = reduced ? .12 : Math.sin(time * .83) * .22;
-    charm.rotation.y = reduced ? -.13 : Math.sin(time * 1.08) * .50;
-    rings.rotation.z = reduced ? -.10 : -.10 + Math.sin(time * .88) * .14;
-  });
-  container.classList.add('has-3d');
 }

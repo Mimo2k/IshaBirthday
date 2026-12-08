@@ -67,22 +67,6 @@ export function makeView(container, scene, camera, worldWidth, worldHeight, upda
   return { canvas, invalidate };
 }
 
-function shapeHeart() {
-  const heart = new THREE.Shape();
-  heart.moveTo(0, -.53);
-  heart.bezierCurveTo(-.16, -.3, -.75, .03, -.66, .42);
-  heart.bezierCurveTo(-.61, .7, -.2, .8, 0, .48);
-  heart.bezierCurveTo(.2, .8, .61, .7, .66, .42);
-  heart.bezierCurveTo(.75, .03, .16, -.3, 0, -.53);
-  return heart;
-}
-
-function heartMesh(material) {
-  return new THREE.Mesh(new THREE.ExtrudeGeometry(shapeHeart(), {
-    depth: .10, bevelEnabled: true, bevelSegments: 2, bevelSize: .06, bevelThickness: .075, steps: 1, curveSegments: 12,
-  }), material);
-}
-
 export function addLights(scene) {
   scene.add(new THREE.HemisphereLight(0xffecdc, 0x222452, 2.1));
   const key = new THREE.DirectionalLight(0xffdfbd, 3.2);
@@ -119,6 +103,60 @@ function addInstances(parent, geometry, material, positions) {
   parent.add(mesh);
 }
 
+export function rosePetalGeometry(color, edgeColor) {
+  const geometry = new THREE.PlaneGeometry(1, 1, 14, 14);
+  const positions = geometry.attributes.position;
+  const uv = geometry.attributes.uv;
+  const colors = [];
+  const base = new THREE.Color(color);
+  const edge = new THREE.Color(edgeColor);
+  for (let index = 0; index < positions.count; index += 1) {
+    const u = uv.getX(index) * 2 - 1;
+    const v = uv.getY(index);
+    const lip = v ** 3;
+    const width = Math.pow(Math.sin(v * 2.78), .74) * (.96 + .065 * u);
+    const curl = .29 * Math.abs(u) ** 2 * Math.sin(Math.PI * v * .91);
+    const rim = .105 * lip * Math.sin(u * Math.PI * 1.9) + .21 * lip;
+    positions.setXYZ(index, u * width * .49 + lip * .12, v - .5 - .16 * lip * u * u, curl + rim);
+    const tint = base.clone().lerp(edge, .09 + .34 * v ** 3 + .34 * Math.abs(u) ** 5);
+    colors.push(tint.r, tint.g, tint.b);
+  }
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+function makeBloom(geometry, color) {
+  const material = new THREE.MeshPhysicalMaterial({
+    color, side: THREE.DoubleSide, vertexColors: true, roughness: .58,
+    sheen: .65, sheenColor: color, sheenRoughness: .72,
+  });
+  const bloom = new THREE.Group();
+  const bud = new THREE.Mesh(new THREE.SphereGeometry(.068, 14, 10), litMaterial(color, .54));
+  bud.position.z = .123;
+  const petals = new THREE.InstancedMesh(geometry, material, 21);
+  const petal = new THREE.Object3D();
+  let instance = 0;
+  for (const [index, layer] of [
+    [0, { count: 7, radius: .165, size: .29, depth: .005, tilt: .40 }],
+    [1, { count: 6, radius: .119, size: .244, depth: .033, tilt: .58 }],
+    [2, { count: 5, radius: .073, size: .187, depth: .080, tilt: .84 }],
+    [3, { count: 3, radius: .038, size: .123, depth: .114, tilt: .95 }],
+  ]) {
+    for (let petalIndex = 0; petalIndex < layer.count; petalIndex += 1) {
+      const angle = petalIndex / layer.count * TAU + index * .54;
+      petal.position.set(Math.sin(angle) * layer.radius, Math.cos(angle) * layer.radius, layer.depth);
+      petal.rotation.set(layer.tilt, 0, -angle, 'ZXY');
+      petal.scale.setScalar(layer.size);
+      petal.updateMatrix();
+      petals.setMatrixAt(instance, petal.matrix);
+      instance += 1;
+    }
+  }
+  bloom.add(petals, bud);
+  return bloom;
+}
+
 function rosetteGeometry() {
   const path = new THREE.CatmullRomCurve3(Array.from({ length: 66 }, (_, index) => {
     const progress = index / 65;
@@ -134,14 +172,6 @@ function ringPositions(radius, height, count, scale, offset = 0) {
     const angle = index / count * TAU + offset;
     return { x: Math.sin(angle) * radius, y: height, z: Math.cos(angle) * radius, angle, scale };
   });
-}
-
-export function outlineHeart(material, size, x, y, z) {
-  const points = shapeHeart().getPoints(40).map(point => new THREE.Vector3(point.x * size, point.y * size, 0));
-  const path = new THREE.CatmullRomCurve3(points.slice(0, -1), true);
-  const heart = new THREE.Mesh(new THREE.TubeGeometry(path, 56, .026, 8, true), material);
-  heart.position.set(x, y, z);
-  return heart;
 }
 
 function makeFlame() {
@@ -181,6 +211,92 @@ function addGlow(parent, texture, color, x, y, z, size, opacity) {
   return spot;
 }
 
+function pipingStroke(parent, path, material, radius, z) {
+  const curve = new THREE.CatmullRomCurve3(path.getPoints(32).map(point => new THREE.Vector3(point.x, point.y, z)));
+  parent.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 36, radius, 8, false), material));
+  const cap = new THREE.SphereGeometry(radius, 10, 8);
+  for (const time of [0, 1]) {
+    const end = new THREE.Mesh(cap, material);
+    end.position.copy(curve.getPoint(time));
+    parent.add(end);
+  }
+}
+
+function addAge(cake, gold) {
+  const two = new THREE.Path();
+  two.moveTo(-.36, .105);
+  two.bezierCurveTo(-.34, .24, -.085, .23, -.095, .084);
+  two.bezierCurveTo(-.10, -.008, -.28, -.062, -.36, -.177);
+  two.lineTo(-.085, -.177);
+  const three = new THREE.Path();
+  three.moveTo(.08, .131);
+  three.bezierCurveTo(.14, .231, .34, .225, .35, .111);
+  three.bezierCurveTo(.35, .04, .24, .009, .16, .011);
+  three.bezierCurveTo(.30, .02, .37, -.027, .37, -.095);
+  three.bezierCurveTo(.37, -.22, .13, -.224, .07, -.136);
+  const age = new THREE.Group();
+  const shadow = litMaterial(0x855123, .47, .14);
+  for (const digit of [two, three]) {
+    pipingStroke(age, digit, shadow, .041, .011);
+    pipingStroke(age, digit, gold, .030, .034);
+  }
+  age.position.set(0, 1.35, 1.14);
+  cake.add(age);
+}
+
+function hangBirthdayBanner(parent, gold) {
+  const banner = new THREE.Group();
+  const letters = 'HAPPY BIRTHDAY';
+  const position = index => (index - (letters.length - 1) / 2) * .306;
+  const sag = x => 3.91 + .090 * x * x;
+  const depth = .24;
+  const cord = new THREE.Path();
+  cord.moveTo(-2.40, sag(-2.40));
+  cord.quadraticCurveTo(0, sag(0) * 2 - sag(2.40), 2.40, sag(2.40));
+  const curve = new THREE.CatmullRomCurve3(cord.getPoints(32).map(point => new THREE.Vector3(point.x, point.y, depth)));
+  banner.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, .012, 7, false), gold));
+
+  const pennant = new THREE.Shape();
+  pennant.moveTo(-.139, .025);
+  pennant.lineTo(.139, .025);
+  pennant.lineTo(.139, -.354);
+  pennant.lineTo(0, -.298);
+  pennant.lineTo(-.139, -.354);
+  pennant.closePath();
+  const flagShape = new THREE.ExtrudeGeometry(pennant, {
+    depth: .017, bevelEnabled: true, bevelThickness: .008, bevelSize: .007, bevelSegments: 2, steps: 1,
+  });
+  const lettering = new THREE.PlaneGeometry(.235, .269);
+  const foil = litMaterial(0xe3ac59, .34, .31);
+  for (const [index, letter] of Array.from(letters).entries()) {
+    if (letter === ' ') continue;
+    const canvas = document.createElement('canvas');
+    canvas.width = 96;
+    canvas.height = 112;
+    const ink = canvas.getContext('2d');
+    ink.textAlign = 'center';
+    ink.textBaseline = 'middle';
+    ink.font = 'bold 78px Georgia, serif';
+    ink.fillStyle = '#41220d';
+    ink.fillText(letter, 48, 59);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    const printedLetter = new THREE.Mesh(lettering, new THREE.MeshBasicMaterial({
+      map: texture, transparent: true, depthWrite: false, toneMapped: false,
+    }));
+    printedLetter.position.set(0, -.13, .029);
+    const flag = new THREE.Mesh(flagShape, foil);
+    const hanger = new THREE.Group();
+    const x = position(index);
+    hanger.position.set(x, sag(x), depth + .008);
+    hanger.rotation.z = .18 * x;
+    hanger.add(flag, printedLetter);
+    banner.add(hanger);
+  }
+  parent.add(banner);
+  return banner;
+}
+
 function addCake(cake, materials, texture) {
   const { gold, ivory, butter, navy, silk, pearl } = materials;
   const rosette = rosetteGeometry();
@@ -205,8 +321,7 @@ function addCake(cake, materials, texture) {
     ...ringPositions(.83, 2.29, 22, .65, .13),
     ...ringPositions(.89, 1.98, 12, .6, .11),
   ]);
-  cake.add(outlineHeart(gold, .32, -.095, 1.34, 1.155),
-    outlineHeart(gold, .28, .13, 1.31, 1.17));
+  addAge(cake, gold);
 
   function bowWing(direction) {
     const shape = new THREE.Shape();
@@ -225,12 +340,14 @@ function addCake(cake, materials, texture) {
   bow.position.set(0, .99, 1.20);
   cake.add(bow);
 
-  for (const [x, y, z, size, material] of [
-    [-1.15, .54, 1.15, 1.45, navy], [-.89, .42, 1.36, 1.21, ivory],
-    [1.02, 1.65, .69, 1.15, navy], [.81, 1.58, .95, .96, ivory],
+  const floralPetal = rosePetalGeometry(0xbdb6ba, 0xfff3e6);
+  for (const [x, y, z, size, color] of [
+    [-1.21, .54, 1.17, 1.06, 0x163990], [-.84, .39, 1.39, .82, 0xffedc9],
+    [1.04, 1.65, .69, .83, 0x173b9d], [.79, 1.56, .97, .72, 0xffeed0],
   ]) {
-    const rose = new THREE.Mesh(rosette, material);
+    const rose = makeBloom(floralPetal, color);
     rose.position.set(x, y, z);
+    rose.rotation.set(.12, x * .25, x * .48);
     rose.scale.setScalar(size);
     cake.add(rose);
   }
@@ -240,14 +357,18 @@ function addCake(cake, materials, texture) {
   band.rotateX(Math.PI / 2);
   band.scale.y = .22;
   crown.add(band);
-  crown.add(outlineHeart(gold, .31, 0, .24, .07));
-  crown.add(outlineHeart(gold, .23, -.34, .15, .06), outlineHeart(gold, .23, .34, .15, .06));
-  const jewel = heartMesh(new THREE.MeshPhysicalMaterial({
-    color: 0xf1b666, roughness: .22, metalness: .24, clearcoat: 1,
-  }));
-  jewel.scale.setScalar(.095);
-  jewel.position.set(0, .24, .09);
-  crown.add(jewel);
+  for (const x of [-.35, 0, .35]) {
+    const arch = new THREE.Path();
+    const top = x === 0 ? .40 : .24;
+    arch.moveTo(x - .16, .03);
+    arch.quadraticCurveTo(x - .20, top * .59, x, top);
+    arch.quadraticCurveTo(x + .20, top * .59, x + .16, .03);
+    pipingStroke(crown, arch, gold, .021, .06);
+    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(x === 0 ? .070 : .045),
+      litMaterial(x === 0 ? 0xffdb93 : 0xffedcf, .2, .3));
+    gem.position.set(x, top + .018, .071);
+    crown.add(gem);
+  }
   crown.position.set(0, 2.31, .57);
   cake.add(crown);
   const flames = [];
@@ -357,6 +478,7 @@ export function createCakeScene(container, onPop) {
   const latex = [0x1c399b, 0xf5f0e0, 0x5370c5, 0xfcf6f6, 0x14245f].map(color =>
     new THREE.MeshPhysicalMaterial({ color, roughness: .35, clearcoat: .92, clearcoatRoughness: .27 }));
   const balloons = makeBalloons(group, latex);
+  const banner = hangBirthdayBanner(group, materials.gold);
   const pointer = new THREE.Vector2();
   const raycaster = new THREE.Raycaster();
   let sway = 0;
@@ -364,6 +486,7 @@ export function createCakeScene(container, onPop) {
 
   const view = makeView(container, scene, camera, 7.3, 5.95, (time, reduced) => {
     cake.rotation.y = reduced ? 0 : Math.sin(time * .46) * .082 + sway * .14;
+    banner.position.y = reduced ? 0 : Math.sin(time * 1.35) * .018;
     balloons.forEach((balloon, index) => {
       balloon.position.y = balloon.userData.homeY + (reduced ? 0 : Math.sin(time * 1.25 + index * .59) * .046);
     });
@@ -418,29 +541,4 @@ export function createCakeScene(container, onPop) {
       view.invalidate();
     },
   };
-}
-
-export function createFloatingHearts(container, blue = false) {
-  const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera();
-  camera.position.set(0, 0, 9);
-  addLights(scene);
-  const colors = blue ? [0x647bcf, 0xf1dfc5, 0x9b4b52] : [0xc44d48, 0xe9a36f, 0xffbeab];
-  const materials = colors.map(color => new THREE.MeshPhysicalMaterial({
-    color, metalness: .33, roughness: .36, transparent: true, opacity: .69, clearcoat: .46,
-  }));
-  const locations = [[-.43, .29], [.45, -.32], [-.39, -.26], [.40, .28], [.27, .37], [-.47, .06], [.47, .12]];
-  const hearts = locations.map(([x, y], index) => {
-    const heart = heartMesh(materials[index % materials.length]);
-    heart.scale.setScalar(.08 + (index % 3) * .042);
-    scene.add(heart);
-    return { heart, x, y };
-  });
-  makeView(container, scene, camera, 5.4, 4.4, (time, reduced) => {
-    hearts.forEach(({ heart, x, y }, index) => {
-      heart.position.set(x * (camera.right - camera.left), y * (camera.top - camera.bottom) +
-        (reduced ? 0 : Math.sin(time * .78 + index) * .14), 0);
-      heart.rotation.set(.24, reduced ? index * .45 : time * .68 + index, index % 2 ? -.28 : .34);
-    });
-  });
 }
