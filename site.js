@@ -55,40 +55,6 @@ music.addEventListener('playing', updateMusicButton);
 music.addEventListener('pause', updateMusicButton);
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const wish = document.querySelector('.wish');
-const wishButton = document.querySelector('#wish-button');
-const relightButton = document.querySelector('#relight-button');
-const birthdayReveal = document.querySelector('#birthday-reveal');
-const confetti = document.querySelector('#confetti');
-
-wishButton.addEventListener('click', () => {
-  wish.classList.add('is-celebrating');
-  birthdayReveal.hidden = false;
-  birthdayReveal.querySelector('.final-line').focus({ preventScroll: true });
-  if (reducedMotion.matches) return;
-
-  const colors = ['#ffdcad', '#c97664', '#f3b191', '#fff0cf'];
-  for (let index = 0; index < 30; index += 1) {
-    const angle = index / 30 * Math.PI * 2;
-    const distance = 20 + Math.random() * 28;
-    const star = document.createElement('span');
-    star.style.setProperty('--x', `${Math.cos(angle) * distance}vw`);
-    star.style.setProperty('--y', `${Math.sin(angle) * distance * 5}px`);
-    star.style.setProperty('--delay', `${Math.random() * 220}ms`);
-    star.style.setProperty('--rotation', `${Math.random() * 125}deg`);
-    star.style.setProperty('--size', `${.65 + Math.random()}rem`);
-    star.style.setProperty('--color', colors[index % colors.length]);
-    star.addEventListener('animationend', () => star.remove(), { once: true });
-    confetti.append(star);
-  }
-});
-relightButton.addEventListener('click', () => {
-  wish.classList.remove('is-celebrating');
-  birthdayReveal.hidden = true;
-  confetti.replaceChildren();
-  wishButton.focus({ preventScroll: true });
-});
-
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -96,7 +62,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       entry.target.classList.replace('scroll-pending', 'scroll-visible');
       observer.unobserve(entry.target);
     });
-  }, { rootMargin: '0px 0px -24px 0px', threshold: .03 });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: .05 });
 
   document.querySelectorAll('[data-reveal]').forEach(element => {
     if (element.getBoundingClientRect().top < innerHeight) return;

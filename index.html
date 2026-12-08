@@ -11,14 +11,17 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="./style.css">
   <script src="./site.js" defer></script>
+  <script type="module" src="./celebration.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="masthead" id="top">
     <a class="wordmark" href="#top">For Isha<span>.</span></a>
     <nav aria-label="Chapters">
       <a href="#wedding">Our wedding</a>
       <a href="#letter">My letter</a>
+      <a href="#birthday-cake">The cake</a>
     </nav>
     <div class="music">
       <button id="music-button" type="button" aria-pressed="false">
@@ -34,6 +37,8 @@
   <main id="main">
     <section class="hero" aria-labelledby="birthday-title">
       <img class="hero-image" src="./assets/red-veil.webp" width="1680" height="1120" fetchpriority="high" alt="Isha smiling beneath her red bridal veil">
+      <div class="veil-flow" aria-hidden="true"></div>
+      <div id="hero-hearts" aria-hidden="true"></div>
       <div class="hero-content">
         <div class="hero-headline">
           <p class="hero-date"><time datetime="12-08">08 December</time></p>
@@ -112,6 +117,7 @@
     </section>
 
     <section class="everyday section-pad" aria-labelledby="everyday-title">
+      <div id="chapter-hearts" aria-hidden="true"></div>
       <div class="chapter-header" data-reveal>
         <p class="kicker">The little moments</p>
         <h2 id="everyday-title">A table for two.<br> <em>Any day with you.</em></h2>
@@ -157,19 +163,36 @@
       </article>
     </section>
 
-    <section class="wish section-pad" aria-labelledby="wish-title">
+    <section class="wish section-pad" id="birthday-cake" aria-labelledby="wish-title">
+      <div class="wish-intro" data-reveal>
+        <p class="kicker">Our first birthday together</p>
+        <h2 id="wish-title">Make a wish, <em>babe.</em></h2>
+      </div>
       <div class="wish-stage">
-        <div class="candle" aria-hidden="true"><span class="flame"></span><span class="wick"></span><span class="wax"></span></div>
-        <div class="wish-copy">
-          <h2 id="wish-title" data-reveal>Make a wish, <em>babe.</em></h2>
-          <button id="wish-button" type="button" aria-controls="birthday-reveal">Blow out the candle</button>
-        </div>
-        <div class="birthday-reveal" id="birthday-reveal" hidden>
-          <p class="kicker">Happy birthday, Isha</p>
-          <p class="final-line" tabindex="-1">The show has<br> <em>just started.</em></p>
-          <button id="relight-button" type="button">Light it again</button>
+        <div id="cake-scene" aria-hidden="true">
+          <div class="cake-fallback">
+            <div class="fallback-arch"></div>
+            <div class="fallback-cake">
+              <span class="fallback-flame"></span>
+              <span class="fallback-candle"></span>
+              <span class="fallback-tier top-tier"></span>
+              <span class="fallback-tier middle-tier">♡</span>
+              <span class="fallback-tier bottom-tier"></span>
+              <span class="fallback-tray"></span>
+            </div>
+          </div>
         </div>
         <div id="confetti" aria-hidden="true"></div>
+      </div>
+      <div class="wish-copy">
+        <button id="wish-button" class="wish-primary" type="button" aria-controls="birthday-reveal">Blow out the candles</button>
+        <button id="mic-button" class="wish-secondary" type="button" hidden>Use microphone</button>
+        <button id="pop-button" class="wish-secondary" type="button" hidden>Pop a balloon</button>
+      </div>
+      <p id="cake-status" class="cake-status" role="status"></p>
+      <div class="birthday-reveal" id="birthday-reveal" hidden>
+        <p class="final-line" tabindex="-1">The show has<br> <em>just started.</em></p>
+        <button id="relight-button" class="wish-secondary" type="button">Light them again</button>
       </div>
     </section>
   </main>
