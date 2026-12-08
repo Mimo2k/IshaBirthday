@@ -3,14 +3,38 @@ const leoButton = document.querySelector('#leo-button');
 const leoCard = document.querySelector('#leo-card');
 const message = document.querySelector('#leo-message');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const greeting = message.textContent;
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    leo.classList.toggle('is-following', entry.intersectionRatio < .55);
+  }, { threshold: .55 });
+  observer.observe(document.querySelector('.hero'));
+}
+
+function sayGreeting() {
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+  const utterance = new SpeechSynthesisUtterance(greeting);
+  utterance.lang = 'en-IN';
+  utterance.pitch = 1.25;
+  utterance.rate = .92;
+  const localVoice = speechSynthesis.getVoices().find(voice => voice.localService && /^en(-|$)/i.test(voice.lang));
+  if (localVoice) utterance.voice = localVoice;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
+}
 
 function setCard(open) {
   leoCard.hidden = !open;
   leoButton.setAttribute('aria-expanded', String(open));
-  if (open) message.textContent = 'Hi, I’m Leo! I saved you the first slice.';
+  if (open) message.textContent = greeting;
 }
 
-leoButton.addEventListener('click', () => setCard(leoCard.hidden));
+leoButton.addEventListener('click', () => {
+  const open = leoCard.hidden;
+  setCard(open);
+  if (open) sayGreeting();
+});
 leoCard.querySelector('a').addEventListener('click', () => setCard(false));
 document.addEventListener('pointerdown', event => {
   if (!leoCard.hidden && !leo.contains(event.target)) setCard(false);

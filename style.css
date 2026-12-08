@@ -405,8 +405,16 @@ dialog button:hover { background: #f4e9d725; }
 }
 
 .leo {
-  position: absolute; z-index: 2; top: clamp(6.2rem, 14vh, 9rem); left: var(--gutter);
-  width: clamp(4.7rem, 9vw, 8.15rem);
+  --leo-docked: clamp(5.15rem, 8vw, 6.4rem);
+  position: fixed; z-index: 4; top: clamp(6.45rem, 14vh, 9rem); left: var(--gutter);
+  width: clamp(6.25rem, 11vw, 9.65rem);
+  transition: top .85s var(--ease), left .85s var(--ease), width .85s var(--ease);
+}
+.leo.is-following {
+  width: var(--leo-docked);
+  top: calc(100dvh - 8.6rem - env(safe-area-inset-bottom));
+  left: calc(100% - var(--leo-docked) - max(.8rem, env(safe-area-inset-right)));
+
 }
 .leo-button {
   width: 100%; display: block; aspect-ratio: .90; border: 0; background: transparent;
@@ -414,7 +422,7 @@ dialog button:hover { background: #f4e9d725; }
 }
 .leo-float {
   display: block; position: relative; width: 100%; height: 100%;
-  transform-origin: 50% 8%; animation: leo-drift 5.2s ease-in-out infinite alternate;
+  transform-origin: 50% 8%; animation: leo-drift 6.4s ease-in-out infinite alternate, leo-wobble 16s ease-in-out infinite;
 }
 .leo-balloons { position: absolute; width: 100%; height: 58%; inset: 0 0 auto; }
 .leo-balloons i {
@@ -430,25 +438,47 @@ dialog button:hover { background: #f4e9d725; }
   background: #f6da9ea8; transform-origin: top;
 }
 .leo-balloons i:nth-child(1) {
-  left: 18%; top: 18%; rotate: -17deg;
+  left: 10%; top: 23%; rotate: -17deg;
   background: radial-gradient(ellipse at 32% 26%, #9cb6ff, #416cc6 24%, #1c3a83 70%, #142452);
 }
 .leo-balloons i:nth-child(1)::after { rotate: -37deg; }
 .leo-balloons i:nth-child(2) {
-  left: 39%; top: 1%;
-  background: radial-gradient(ellipse at 34% 25%, #fff9ee, #f3e4c5 39%, #b69778 88%);
+  left: 31%; top: 0; width: 40%; height: 70%; z-index: 1;
+  display: grid; place-items: center; text-align: center;
+  background: radial-gradient(ellipse at 33% 25%, #fff2c5, #ecc176 43%, #a76d33 91%);
+}
+.leo-balloons i:nth-child(2) span {
+  color: #4a230e; font: 700 clamp(.44rem, .79vw, .76rem)/.93 var(--serif);
+  letter-spacing: -.025em; padding: .07em;
+
 }
 .leo-balloons i:nth-child(3) {
-  left: 59%; top: 15%; rotate: 19deg;
-  background: radial-gradient(ellipse at 32% 26%, #fff1af, #dcab59 31%, #a46b30 76%, #7b4a25);
+  left: 63%; top: 22%; rotate: 18deg;
+  background: radial-gradient(ellipse at 34% 25%, #fff9ee, #f3e4c5 39%, #b69778 88%);
 }
 .leo-balloons i:nth-child(3)::after { rotate: 38deg; }
 .leo-puppy {
-  position: absolute; width: 70%; height: 65%; bottom: -7%; left: 15%;
-  object-fit: contain; object-position: center bottom; filter: drop-shadow(0 4px 6px #1d070c88);
+  position: absolute; width: 59%; aspect-ratio: 326 / 440; bottom: -6%; left: 21%;
+  z-index: 2; filter: drop-shadow(0 4px 6px #1d070c88);
+}
+.leo-puppy img { display: block; width: 100%; height: auto; }
+.leo-eyelid {
+  position: absolute; left: 35.3%; top: 14.2%; width: 7.1%; height: 4.6%;
+  background: #d4af87; border-radius: 56% 45% 54% 46%;
+  border-bottom: 1px solid #573b2f; transform: scaleY(0); rotate: -30deg;
+  animation: leo-blink 5.1s linear infinite;
+}
+.leo-eyelid:last-child { left: 50%; top: 9.1%; width: 7.2%; rotate: 25deg; }
+.leo.is-following .leo-card { inset: auto calc(100% + .45rem) 0 auto; }
+.leo.is-following .leo-name { bottom: -.7rem; }
+.leo.is-following .leo-balloons i:nth-child(2) span { font-size: .53rem; }
+@keyframes leo-blink {
+  0%, 90%, 97%, 100% { transform: scaleY(0); }
+  93%, 94% { transform: scaleY(1); }
+
 }
 .leo-card {
-  position: absolute; z-index: 1; top: 35%; left: calc(100% + .5rem); width: min(13rem, 50vw);
+  position: absolute; z-index: 1; top: 38%; left: calc(100% + .35rem); width: min(13rem, 50vw);
   background: #2a1415f5; color: var(--cream); padding: .7rem .8rem;
   border: 1px solid #eecc937d; border-radius: .65rem; box-shadow: 0 .5rem 1.5rem #1c0a0d63;
 }
@@ -460,13 +490,21 @@ dialog button:hover { background: #f4e9d725; }
 }
 @keyframes leo-enter { from { opacity: 0; transform: translateY(-1.1rem); } }
 @keyframes leo-drift {
-  from { transform: translateY(-3px) rotate(-3deg); }
-  to { transform: translateY(7px) rotate(3deg); }
+  from { translate: -3px -8px; rotate: -5deg; }
+  to { translate: 3px 7px; rotate: 5deg; }
+}
+@keyframes leo-wobble {
+  0%, 47%, 59%, 100% { transform: none; }
+  49% { transform: translate(2px, 8px) rotate(12deg); }
+  51% { transform: translate(-3px, 4px) rotate(-10deg); }
+  54% { transform: translate(2px, -4px) rotate(6deg); }
+
 }
 .keepsake-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; }
 #postcard-status { min-height: 1.5em; margin-top: .5rem; color: #f3d6aa; font-size: .8rem; }
 @media (prefers-reduced-motion: reduce) {
-  .leo-float, .leo-button { animation: none !important; }
+  .leo-float, .leo-button, .leo-eyelid { animation: none !important; }
+  .leo { transition: none; }
 }
 
 .party-poppers { position: absolute; inset: 0; pointer-events: none; z-index: 1; }

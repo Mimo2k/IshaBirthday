@@ -35,27 +35,31 @@
     </div>
   </header>
 
+  <div class="leo" id="leo">
+    <button class="leo-button" id="leo-button" type="button" aria-label="Say hi to Leo" aria-expanded="false" aria-controls="leo-card">
+      <span class="leo-float" aria-hidden="true">
+        <span class="leo-balloons"><i></i><i><span>Happy<br>Birthday</span></i><i></i></span>
+        <span class="leo-puppy">
+          <img src="./assets/leo.webp" alt="" width="326" height="440" decoding="async">
+          <i class="leo-eyelid"></i><i class="leo-eyelid"></i>
+        </span>
+      </span>
+      <span class="leo-name" aria-hidden="true">Leo</span>
+    </button>
+    <div class="leo-card" id="leo-card" hidden>
+      <p id="leo-message" role="status">Happy birthday, Mom!</p>
+      <div class="leo-actions">
+        <button id="leo-treat" type="button">Give Leo a treat</button>
+        <a href="#birthday-cake">See the cake ↓</a>
+      </div>
+    </div>
+  </div>
+
   <main id="main">
     <section class="hero" aria-labelledby="birthday-title">
       <img class="hero-image" src="./assets/red-veil.webp" width="1680" height="1120" fetchpriority="high" alt="Isha smiling beneath her red bridal veil">
       <div class="veil-flow" aria-hidden="true"></div>
       <div id="bridal-veil" aria-hidden="true"></div>
-      <div class="leo" id="leo">
-        <button class="leo-button" id="leo-button" type="button" aria-label="Say hi to Leo" aria-expanded="false" aria-controls="leo-card">
-          <span class="leo-float" aria-hidden="true">
-            <span class="leo-balloons"><i></i><i></i><i></i></span>
-            <img class="leo-puppy" src="./assets/leo.webp" alt="" width="326" height="440" decoding="async">
-          </span>
-          <span class="leo-name" aria-hidden="true">Leo</span>
-        </button>
-        <div class="leo-card" id="leo-card" hidden>
-          <p id="leo-message" role="status">Hi, I’m Leo! I saved you the first slice.</p>
-          <div class="leo-actions">
-            <button id="leo-treat" type="button">Give Leo a treat</button>
-            <a href="#birthday-cake">See the cake ↓</a>
-          </div>
-        </div>
-      </div>
       <div class="hero-content">
         <div class="hero-headline">
           <p class="hero-date"><time datetime="12-08">08 December</time></p>
