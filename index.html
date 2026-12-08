@@ -3,79 +3,192 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#24151e">
-  <meta name="description" content="A birthday letter for Isha, with all my love.">
-  <title>Happy Birthday, Isha ♡</title>
+  <meta name="theme-color" content="#21100e">
+  <meta name="description" content="A December 8 birthday letter for Isha, from her husband.">
+  <title>Happy birthday, Isha.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="./style.css">
-  <script src="./photos.js" defer></script>
   <script src="./site.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <a class="monogram" href="#top" aria-label="For Isha, back to top">I<span>♡</span></a>
-    <nav aria-label="Birthday page"><a href="#letter">The letter</a><a id="memories-link" href="#memories" hidden>Our memories</a></nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <a class="wordmark" href="#top">For Isha<span>.</span></a>
+    <nav aria-label="Chapters">
+      <a href="#wedding">Our wedding</a>
+      <a href="#letter">My letter</a>
+    </nav>
     <div class="music">
-      <button id="music-button" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> <span id="music-label">Play music</span></button>
+      <button id="music-button" type="button" aria-pressed="false">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="music-label">Play music</span>
+      </button>
       <p id="music-status" role="status"></p>
       <!-- Replace this src with a direct audio URL to change the music. -->
       <audio id="birthday-music" src="./assets/december-eight.mp3" preload="none" loop></audio>
     </div>
   </header>
-  <main id="top">
+
+  <main id="main">
     <section class="hero" aria-labelledby="birthday-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><time datetime="12-08">December 8</time> <span aria-hidden="true">✦</span> For my wife</p>
-        <h1 id="birthday-title">Happy birthday,<br><em>Isha.</em></h1>
-        <p class="intro">Your first birthday as my wife. My first chance to write you a birthday letter as your husband.</p>
-        <a class="button primary" href="#letter">Read my letter <span aria-hidden="true">↘</span></a>
-      </div>
-      <figure class="portrait">
-        <div class="portrait-window" id="portrait">
-          <div class="cover-art" aria-hidden="true"><span>♡</span></div>
+      <img class="hero-image" src="./assets/red-veil.webp" width="1680" height="1120" fetchpriority="high" alt="Isha smiling beneath her red bridal veil">
+      <div class="hero-content">
+        <div class="hero-headline">
+          <p class="hero-date"><time datetime="12-08">08 December</time></p>
+          <h1 id="birthday-title"><span>Happy birthday,</span> <em>Isha.</em></h1>
         </div>
-        <figcaption>My beautiful wife <span aria-hidden="true">✧</span></figcaption>
-      </figure>
+        <div class="hero-dedication">
+          <p>Your first birthday<br>as my wife.</p>
+          <a class="hero-next" href="#wedding">
+            <span>Scroll to begin</span><span class="round-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+      <a class="cover-photo photo-link" href="./assets/red-veil.webp" aria-label="Open cover photo: Isha smiling beneath her red bridal veil" data-caption="Under the red veil"><span aria-hidden="true">+</span></a>
     </section>
+
+    <section class="wedding section-pad" id="wedding" aria-labelledby="wedding-title">
+      <div class="chapter-header" data-reveal>
+        <p class="kicker">Our wedding</p>
+        <h2 id="wedding-title">The day I got to<br> call you <em>my wife.</em></h2>
+        <p>There was so much happening that day. These are the parts I keep coming back to.</p>
+      </div>
+      <div class="portrait-spread">
+        <figure class="photo " data-reveal>
+          <a class="photo-link" href="./assets/bridal-leaves.webp" aria-label="Open photo: Isha holding green leaves in front of her face">
+            <img src="./assets/bridal-leaves-small.webp" srcset="./assets/bridal-leaves-small.webp 507w, ./assets/bridal-leaves.webp 1120w" sizes="(max-width: 720px) 92vw, 60vw" width="1120" height="1680" loading="lazy" decoding="async" alt="Isha holding green leaves in front of her face">
+          </a>
+          <figcaption>Before our eyes met</figcaption>
+        </figure>
+        <figure class="photo portrait-offset" data-reveal>
+          <a class="photo-link" href="./assets/isha.webp" aria-label="Open photo: Isha in a red sari and gold jewellery at the reception">
+            <img src="./assets/isha-small.webp" srcset="./assets/isha-small.webp 506w, ./assets/isha.webp 1118w" sizes="(max-width: 720px) 92vw, 60vw" width="1118" height="1680" loading="lazy" decoding="async" alt="Isha in a red sari and gold jewellery at the reception">
+          </a>
+          <figcaption>The way I’ll always remember you</figcaption>
+        </figure>
+      </div>
+      <figure class="photo hands-spread" data-reveal>
+          <a class="photo-link" href="./assets/hands.webp" aria-label="Open photo: The couple holding hands, with Isha’s henna and gold bangles in view">
+            <img src="./assets/hands-small.webp" srcset="./assets/hands-small.webp 760w, ./assets/hands.webp 1680w" sizes="(max-width: 720px) 92vw, 60vw" width="1680" height="1120" loading="lazy" decoding="async" alt="The couple holding hands, with Isha’s henna and gold bangles in view">
+          </a>
+          <figcaption>My hand in yours</figcaption>
+        </figure>
+      <div class="wedding-triptych">
+        <figure class="photo " data-reveal>
+          <a class="photo-link" href="./assets/forehead-kiss.webp" aria-label="Open photo: A forehead kiss under the wedding lights">
+            <img src="./assets/forehead-kiss-small.webp" srcset="./assets/forehead-kiss-small.webp 507w, ./assets/forehead-kiss.webp 1120w" sizes="(max-width: 720px) 92vw, 60vw" width="1120" height="1680" loading="lazy" decoding="async" alt="A forehead kiss under the wedding lights">
+          </a>
+          <figcaption>A kiss for my bride</figcaption>
+        </figure>
+        <figure class="photo " data-reveal>
+          <a class="photo-link" href="./assets/wedding-embrace.webp" aria-label="Open photo: Isha and her husband embracing under golden lights">
+            <img src="./assets/wedding-embrace-small.webp" srcset="./assets/wedding-embrace-small.webp 507w, ./assets/wedding-embrace.webp 1120w" sizes="(max-width: 720px) 92vw, 60vw" width="1120" height="1680" loading="lazy" decoding="async" alt="Isha and her husband embracing under golden lights">
+          </a>
+          <figcaption>Just us in the middle of it all</figcaption>
+        </figure>
+        <figure class="photo " data-reveal>
+          <a class="photo-link" href="./assets/carry.webp" aria-label="Open photo: Isha and her husband smiling as he carries her">
+            <img src="./assets/carry-small.webp" srcset="./assets/carry-small.webp 507w, ./assets/carry.webp 1120w" sizes="(max-width: 720px) 92vw, 60vw" width="1120" height="1680" loading="lazy" decoding="async" alt="Isha and her husband smiling as he carries her">
+          </a>
+          <figcaption>That smile of yours</figcaption>
+        </figure>
+      </div>
+      <div class="reception-spread">
+        <figure class="photo " data-reveal>
+          <a class="photo-link" href="./assets/reception.webp" aria-label="Open photo: The couple sitting together on a golden sofa at the reception">
+            <img src="./assets/reception-small.webp" srcset="./assets/reception-small.webp 760w, ./assets/reception.webp 1680w" sizes="(max-width: 720px) 92vw, 60vw" width="1680" height="1118" loading="lazy" decoding="async" alt="The couple sitting together on a golden sofa at the reception">
+          </a>
+          <figcaption>Side by side</figcaption>
+        </figure>
+        <figure class="photo " data-reveal>
+          <a class="photo-link" href="./assets/close.webp" aria-label="Open photo: The couple leaning in with their faces close together">
+            <img src="./assets/close-small.webp" srcset="./assets/close-small.webp 506w, ./assets/close.webp 1118w" sizes="(max-width: 720px) 92vw, 60vw" width="1118" height="1680" loading="lazy" decoding="async" alt="The couple leaning in with their faces close together">
+          </a>
+          <figcaption>Close to you</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="everyday section-pad" aria-labelledby="everyday-title">
+      <div class="chapter-header" data-reveal>
+        <p class="kicker">The little moments</p>
+        <h2 id="everyday-title">A table for two.<br> <em>Any day with you.</em></h2>
+        <p>Give me a table across from you and nowhere we have to be. I’d take that any day.</p>
+      </div>
+      <div class="everyday-spread">
+        <figure class="photo table-photo" data-reveal>
+          <a class="photo-link" href="./assets/table-for-two.webp" aria-label="Open photo: Isha and her husband sitting together at a table">
+            <img src="./assets/table-for-two-small.webp" srcset="./assets/table-for-two-small.webp 760w, ./assets/table-for-two.webp 1600w" sizes="(max-width: 720px) 92vw, 60vw" width="1600" height="1201" loading="lazy" decoding="async" alt="Isha and her husband sitting together at a table">
+          </a>
+          <figcaption>A table for two</figcaption>
+        </figure>
+        <figure class="photo " data-reveal>
+          <a class="photo-link" href="./assets/window-light.webp" aria-label="Open photo: Isha in a green sweater and glasses by a bright window">
+            <img src="./assets/window-light-small.webp" srcset="./assets/window-light-small.webp 345w, ./assets/window-light.webp 727w" sizes="(max-width: 720px) 92vw, 60vw" width="727" height="1600" loading="lazy" decoding="async" alt="Isha in a green sweater and glasses by a bright window">
+          </a>
+          <figcaption>A little window light</figcaption>
+        </figure>
+        <figure class="photo " data-reveal>
+          <a class="photo-link" href="./assets/pink-sari.webp" aria-label="Open photo: Isha wearing glasses and a bright pink sari">
+            <img src="./assets/pink-sari-small.webp" srcset="./assets/pink-sari-small.webp 344w, ./assets/pink-sari.webp 725w" sizes="(max-width: 720px) 92vw, 60vw" width="725" height="1600" loading="lazy" decoding="async" alt="Isha wearing glasses and a bright pink sari">
+          </a>
+          <figcaption>Pretty in pink</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="letter-section" id="letter" aria-labelledby="letter-title">
-      <article class="letter">
-        <p class="eyebrow">A birthday letter</p>
-        <h2 id="letter-title">My dearest Isha,</h2>
-        <p>I get to call you my wife now, and I still smile every time I say it. Today I get to say something new, too. Happy birthday, my love. The first of many I’ll get to say as your husband.</p>
-        <p>I hope this year gives you plenty of reasons to laugh until you can’t finish your sentence, slow mornings when you need them, and the time to do the things that make you feel most like yourself. I’m so happy I get to be beside you for it all.</p>
-        <p>I love you. Happy birthday, babe.</p>
-        <p class="signature">Always yours,<br>Your husband</p>
+      <figure class="photo letter-photo" data-reveal>
+          <a class="photo-link" href="./assets/outdoors.webp" aria-label="Open photo: Isha outdoors in a white sari with a red border and bridal headpiece">
+            <img src="./assets/outdoors-small.webp" srcset="./assets/outdoors-small.webp 507w, ./assets/outdoors.webp 1066w" sizes="(max-width: 720px) 92vw, 60vw" width="1066" height="1599" loading="lazy" decoding="async" alt="Isha outdoors in a white sari with a red border and bridal headpiece">
+          </a>
+          <figcaption>Isha, in the sunlight</figcaption>
+        </figure>
+      <article class="letter" data-reveal>
+        <p class="kicker">8 December</p>
+        <h2 id="letter-title">Hey <em>Isha,</em></h2>
+        <p>Happy birthday. It’s the first time I get to say that to you as my wife.</p>
+        <p>I don’t know how much we had to go through to get here. The fights, the hardships, the mess all around us. But when I look back at those days and then look at you, I feel like all of it was worth it. Even if I had to go through that hell my entire life just to have you here with me, I’d do it again and again.</p>
+        <p>I love you, babe. You’re the only person who’s brought happiness back into my life. I started breathing again. Thank you for being by my side through all of it.</p>
+        <p>Happy birthday, babe. The show has just started, and there’s a lot to come.</p>
+        <p class="signature">Always yours,<br> Your husband</p>
       </article>
     </section>
-    <section class="memories" id="memories" aria-labelledby="memories-title" hidden>
-      <h2 id="memories-title">A little album of us</h2>
-      <div class="chapter">
-        <h3>Our wedding</h3>
-        <div class="gallery" id="wedding-gallery"></div>
+
+    <section class="wish section-pad" aria-labelledby="wish-title">
+      <div class="wish-stage">
+        <div class="candle" aria-hidden="true"><span class="flame"></span><span class="wick"></span><span class="wax"></span></div>
+        <div class="wish-copy">
+          <h2 id="wish-title" data-reveal>Make a wish, <em>babe.</em></h2>
+          <button id="wish-button" type="button" aria-controls="birthday-reveal">Blow out the candle</button>
+        </div>
+        <div class="birthday-reveal" id="birthday-reveal" hidden>
+          <p class="kicker">Happy birthday, Isha</p>
+          <p class="final-line" tabindex="-1">The show has<br> <em>just started.</em></p>
+          <button id="relight-button" type="button">Light it again</button>
+        </div>
+        <div id="confetti" aria-hidden="true"></div>
       </div>
-      <div class="chapter">
-        <h3>The little moments</h3>
-        <div class="gallery" id="everyday-gallery"></div>
-      </div>
-    </section>
-    <section class="wish" aria-labelledby="wish-title">
-      <div class="candle" id="candle" aria-hidden="true"><span class="flame"></span></div>
-      <h2 id="wish-title">Make a wish, babe.</h2>
-      <button class="button primary" id="wish-button" type="button">Blow out the candle</button>
-      <p id="wish-message" role="status"></p>
-      <div class="birthday-reveal" id="birthday-reveal" hidden>
-        <span class="reveal-heart" aria-hidden="true">♡</span>
-        <h3>I’d choose you in every lifetime.</h3>
-        <p>And in this one, I get to wake up knowing you’re my wife. Happy birthday, Isha.</p>
-      </div>
-      <div id="confetti" aria-hidden="true"></div>
     </section>
   </main>
-  <footer>Made with love for Isha <span aria-hidden="true">♡</span></footer>
+
+  <footer class="section-pad">
+    <span>With love, always.</span>
+    <a href="#top">Back to the beginning <span aria-hidden="true">↑</span></a>
+  </footer>
+
   <dialog id="lightbox" aria-label="Photo viewer">
-    <div class="lightbox-top"><output id="photo-index"></output><button id="close-photo" type="button" aria-label="Close photo">×</button></div>
-    <img id="full-photo" alt="">
-    <p id="photo-caption"></p>
-    <div class="lightbox-nav"><button id="previous-photo" type="button" aria-label="Previous photo">←</button><button id="next-photo" type="button" aria-label="Next photo">→</button></div>
+    <div class="lightbox-content">
+      <div class="lightbox-top"><output id="photo-index"></output><button id="close-photo" type="button" aria-label="Close photo" autofocus>×</button></div>
+      <img id="full-photo" alt="">
+      <div class="lightbox-bottom">
+        <button id="previous-photo" type="button" aria-label="Previous photo">←</button>
+        <p id="photo-caption"></p>
+        <button id="next-photo" type="button" aria-label="Next photo">→</button>
+      </div>
+    </div>
   </dialog>
 </body>
 </html>
