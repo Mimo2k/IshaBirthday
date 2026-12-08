@@ -531,3 +531,53 @@ dialog button:hover { background: #f4e9d725; }
   border: 1px solid #eac78f7d; border-radius: 100px; background: #2c1415d9;
   color: #fff0d8; padding: .15rem .4rem;
 }
+
+.fallback-diyas {
+  position: absolute; inset: auto 5% 6%; display: flex; justify-content: space-between;
+}
+.fallback-diyas > span { display: flex; width: 23%; gap: 4%; }
+.fallback-diyas i {
+  position: relative; flex: 1; aspect-ratio: 1.55; border: 1px solid #e4a464; border-radius: 40% 32% 55% 45%;
+  background: radial-gradient(ellipse at 50% 25%, #611b2b 12%, #d0454c 45%, #9f243d 58%, #771e2c 100%);
+}
+.fallback-diyas i::before {
+  content: ''; position: absolute; left: 38%; bottom: 42%; width: 25%; height: 94%;
+  border-radius: 59% 41% 54% 46% / 75% 76% 24% 25%;
+  background: radial-gradient(ellipse at 54% 72%, #fffae4, #fbd579 50%, #eb803c);
+  box-shadow: 0 0 .65rem .16rem #ff993da3; opacity: 0; transition: opacity .25s ease;
+}
+.diyas-lit .fallback-diyas i::before { opacity: 1; }
+.diyas-lit .fallback-diyas i:nth-child(2)::before { transition-delay: .08s; }
+.diyas-lit .fallback-diyas i:nth-child(3)::before { transition-delay: .16s; }
+.diyas-lit .fallback-diyas i:nth-child(4)::before { transition-delay: .24s; }
+#diya-button[aria-pressed="true"] { border-color: #f0c477; color: #ffe8b7; }
+
+.petal-button {
+  margin-top: 1.1rem; border: 1px solid #80524372; border-radius: 100px;
+  padding: .65rem 1rem; background: transparent; color: #713627; font-size: .84rem;
+}
+.petal-button:hover { background: #efd4ba; border-color: #805243; }
+#petal-shower { position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+#petal-shower i {
+  position: absolute; left: var(--left); top: -1.4rem; width: 1.15rem; height: .86rem;
+  border-radius: 46% 54% 52% 48% / 26% 40% 60% 74%;
+  background:
+    radial-gradient(ellipse at 24% 27%, #ffb4ba80, transparent 55%),
+    linear-gradient(148deg, #f49a96, #c84659 51%, #68122e);
+  box-shadow: inset 0 -2px 4px #72162c7a; opacity: 0;
+  animation: petal-fall var(--fall-time) var(--delay) linear both;
+}
+#petal-shower i:nth-child(3n) { filter: saturate(.72); }
+@keyframes petal-fall {
+  0% { opacity: 0; transform: translate(0, 0) scale(var(--scale)) rotate(10deg); }
+  16% { opacity: .77; }
+  45% { transform: translate(calc(var(--drift) * -.32), 47vh) scaleX(calc(var(--scale) * .49)) scaleY(var(--scale)) rotate(calc(var(--turn) * .48)); }
+  84% { opacity: .59; }
+  100% { opacity: 0; transform: translate(var(--drift), 104vh) scale(var(--scale)) rotate(var(--turn)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #petal-shower i {
+    top: var(--height); animation: still-petal 1.7s ease both !important;
+  }
+  @keyframes still-petal { 0%, 100% { opacity: 0; } 30%, 60% { opacity: .62; } }
+}

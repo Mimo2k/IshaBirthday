@@ -4,6 +4,8 @@ const wishButton = document.querySelector('#wish-button');
 const relightButton = document.querySelector('#relight-button');
 const popButton = document.querySelector('#pop-button');
 const micButton = document.querySelector('#mic-button');
+const diyaButton = document.querySelector('#diya-button');
+const petalShower = document.querySelector('#petal-shower');
 const reveal = document.querySelector('#birthday-reveal');
 const status = document.querySelector('#cake-status');
 const confetti = document.querySelector('#confetti');
@@ -16,6 +18,7 @@ let sceneModule;
 let microphone;
 let audioContext;
 let candlesAreOut = false;
+let diyasAreLit = false;
 
 function loadScene() {
   sceneModule ||= import('./birthday-3d.js');
@@ -61,6 +64,48 @@ function burst(x, y, count, power = 1) {
   }
   confetti.append(pieces);
 }
+
+function showerPetals(count, manual = false) {
+  if (document.hidden || (reducedMotion.matches && !manual)) return;
+  petalShower.replaceChildren();
+  const petals = document.createDocumentFragment();
+  for (let index = 0; index < count; index += 1) {
+    const petal = document.createElement('i');
+    const scale = .45 + Math.random() * .8;
+    const drift = (Math.random() - .5) * 20;
+    petal.style.setProperty('--left', `${Math.random() * 100}%`);
+    petal.style.setProperty('--height', `${Math.random() * 82 + 7}%`);
+    petal.style.setProperty('--scale', scale);
+    petal.style.setProperty('--drift', `${drift}vw`);
+    petal.style.setProperty('--delay', `${Math.random() * 1900}ms`);
+    petal.style.setProperty('--fall-time', `${3900 + Math.random() * 2700}ms`);
+    petal.style.setProperty('--turn', `${(Math.random() - .5) * 240}deg`);
+    petal.addEventListener('animationend', () => petal.remove(), { once: true });
+    petals.append(petal);
+  }
+  petalShower.append(petals);
+}
+
+document.querySelector('#petal-button').addEventListener('click', () => showerPetals(26, true));
+if ('IntersectionObserver' in window) {
+  const petalObserver = new IntersectionObserver(entries => {
+    const chapter = entries.find(entry => entry.isIntersecting);
+    if (!chapter) return;
+    petalObserver.unobserve(chapter.target);
+    showerPetals(13);
+  }, { threshold: .28 });
+  document.querySelectorAll('.wedding .chapter-header, .everyday .chapter-header, .letter').forEach(chapter => {
+    petalObserver.observe(chapter);
+  });
+}
+
+function setDiyasLit(value) {
+  diyasAreLit = value;
+  wish.classList.toggle('diyas-lit', value);
+  diyaButton.setAttribute('aria-pressed', String(value));
+  cake?.setDiyasLit(value);
+}
+diyaButton.addEventListener('click', () => setDiyasLit(!diyasAreLit));
 
 async function soundEngine() {
   if (!AudioEngine) return null;
@@ -121,6 +166,8 @@ function blowOut() {
   candlesAreOut = true;
   wish.classList.add('is-celebrating');
   cake?.setExtinguished(true);
+  if (!diyasAreLit) setDiyasLit(true);
+  showerPetals(30);
   reveal.hidden = false;
   reveal.querySelector('.final-line').focus();
   const smoke = document.createElement('div');
@@ -251,6 +298,7 @@ activateNear(stage, async () => {
       playPop();
     });
     cake.setExtinguished(candlesAreOut);
+    cake.setDiyasLit(diyasAreLit);
     popButton.hidden = false;
     popButton.addEventListener('click', () => {
       if (popButton.textContent === 'Refill balloons') {

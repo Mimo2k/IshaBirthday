@@ -395,32 +395,67 @@ function addCake(cake, materials, texture) {
   return flames;
 }
 
-function addDiya(parent, gold, texture, x, z) {
-  const darkRed = litMaterial(0x8c111c, .31);
-  const red = litMaterial(0xbe1c30, .32);
-  const cup = new THREE.Group();
-  cup.position.set(x, .13, z);
-  const bowl = new THREE.Mesh(new THREE.LatheGeometry([
-    new THREE.Vector2(0, 0), new THREE.Vector2(.16, 0), new THREE.Vector2(.26, .085),
-    new THREE.Vector2(.34, .19), new THREE.Vector2(.31, .22), new THREE.Vector2(.25, .16),
-    new THREE.Vector2(.17, .08), new THREE.Vector2(0, .08),
-  ], 40), darkRed);
-  cup.add(bowl, torus(.31, .016, gold, .198));
-  const petalGeometry = new THREE.SphereGeometry(1, 16, 10);
-  for (const { x, y, z, angle } of ringPositions(.256, .19, 10, 1)) {
-    const petal = new THREE.Mesh(petalGeometry, red);
-    petal.position.set(x, y, z);
-    petal.rotation.set(.45, angle, 0, 'YXZ');
-    petal.scale.set(.113, .034, .14);
-    cup.add(petal);
+function addDiyaArrangement(parent, gold, texture) {
+  const clay = litMaterial(0xa41d31, .42);
+  const lacquer = litMaterial(0xd34249, .33, .08);
+  const saucer = new THREE.Shape();
+  for (let index = 0; index <= 80; index += 1) {
+    const angle = index * TAU / 80;
+    const radius = .245 + .075 * (.5 + .5 * Math.cos(angle * 8)) ** 1.4;
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+    if (index === 0) saucer.moveTo(x, y);
+    else saucer.lineTo(x, y);
   }
-  const flame = makeFlame();
-  flame.scale.setScalar(.77);
-  flame.position.set(.05, .41, .1);
-  cup.add(flame);
-  addGlow(cup, texture, 0xff4b31, .05, .43, .16, .87, .66);
-  parent.add(cup);
-  return flame;
+  const blossom = new THREE.ExtrudeGeometry(saucer, {
+    depth: .036, bevelEnabled: true, bevelThickness: .025, bevelSize: .029, bevelSegments: 3, steps: 1,
+  });
+  blossom.rotateX(-Math.PI / 2);
+  const clayCup = new THREE.LatheGeometry([
+    new THREE.Vector2(0, .02), new THREE.Vector2(.13, .02), new THREE.Vector2(.22, .09),
+    new THREE.Vector2(.24, .17), new THREE.Vector2(.215, .183), new THREE.Vector2(.179, .135),
+    new THREE.Vector2(.13, .077), new THREE.Vector2(0, .077),
+  ], 40);
+  const bead = new THREE.SphereGeometry(.026, 10, 7);
+  const trays = [];
+  for (const side of [-1, 1]) {
+    for (const [x, z] of [[1.97, 1.27], [2.38, 1.03], [2.77, .70], [3.07, .30]]) {
+      const diya = new THREE.Group();
+      diya.scale.setScalar(.64);
+      diya.position.set(side * x, .062, z);
+      const flower = new THREE.Mesh(blossom, lacquer);
+      flower.position.y = .082;
+      diya.add(flower, new THREE.Mesh(clayCup, clay), torus(.226, .014, gold, .177));
+      addInstances(diya, bead, gold, ringPositions(.282, .112, 8, 1));
+      diya.add(cylinder(.010, .073, clay, .184));
+      const flame = makeFlame();
+      flame.position.set(0, .331, .036);
+      diya.add(flame);
+      const glow = addGlow(diya, texture, 0xff8a35, 0, .33, .075, 1.2, .67);
+      parent.add(diya);
+      trays.push({ flame, glow });
+    }
+  }
+  return trays;
+}
+
+function addRangoli(parent, material) {
+  // The design follows the platform ellipse so the petals remain inside the gold rim.
+  for (const [radius, width] of [[3.27, .011], [2.98, .008]]) {
+    const line = torus(radius, width, material, .064);
+    line.scale.y = .57;
+    parent.add(line);
+  }
+  for (let index = 1; index < 12; index += 1) {
+    const angle = index * Math.PI / 12;
+    const line = new THREE.CatmullRomCurve3(Array.from({ length: 24 }, (_, step) => {
+      const phase = step * TAU / 24;
+      const radius = 3.11 + Math.sin(phase) * .15;
+      const sweep = angle + Math.cos(phase) * .080;
+      return new THREE.Vector3(Math.cos(sweep) * radius, .073, Math.sin(sweep) * radius * .57);
+    }), true);
+    parent.add(new THREE.Mesh(new THREE.TubeGeometry(line, 27, .009, 5, true), material));
+  }
 }
 
 function makeBalloons(parent, materials) {
@@ -471,10 +506,11 @@ export function createCakeScene(container, onPop) {
   const ring = torus(3.39, .015, materials.gold, .055);
   ring.scale.y = .57;
   group.add(ring, cake);
+  addRangoli(group, materials.gold);
   scene.add(group);
 
   const flames = addCake(cake, materials, texture);
-  const diyas = [-2.52, 2.52].map(x => addDiya(group, materials.gold, texture, x, .80));
+  const diyas = addDiyaArrangement(group, materials.gold, texture);
   const latex = [0x1c399b, 0xf5f0e0, 0x5370c5, 0xfcf6f6, 0x14245f].map(color =>
     new THREE.MeshPhysicalMaterial({ color, roughness: .35, clearcoat: .92, clearcoatRoughness: .27 }));
   const balloons = makeBalloons(group, latex);
@@ -483,6 +519,7 @@ export function createCakeScene(container, onPop) {
   const raycaster = new THREE.Raycaster();
   let sway = 0;
   let extinguished = false;
+  let diyaLightingStarted = null;
 
   const view = makeView(container, scene, camera, 7.3, 5.95, (time, reduced) => {
     cake.rotation.y = reduced ? 0 : Math.sin(time * .46) * .082 + sway * .14;
@@ -496,8 +533,12 @@ export function createCakeScene(container, onPop) {
       flame.rotation.z = reduced ? 0 : Math.sin(time * 9 + index) * .18;
       glow.material.opacity = .58 + (reduced ? 0 : .1 * Math.sin(time * 13 + index));
     });
-    diyas.forEach((flame, index) => {
+    diyas.forEach(({ flame, glow }, index) => {
+      const delay = reduced ? 0 : (index % 4) * .11 + (index < 4 ? 0 : .075);
+      const elapsed = diyaLightingStarted === null ? 0 : time - diyaLightingStarted + .04;
+      flame.visible = glow.visible = diyaLightingStarted !== null && elapsed >= delay;
       flame.rotation.z = reduced ? 0 : Math.sin(time * 8 + index) * .14;
+      glow.material.opacity = reduced ? .69 : .61 + Math.sin(time * 10 + index * .67) * .09;
     });
   });
   container.classList.add('has-3d');
@@ -529,6 +570,10 @@ export function createCakeScene(container, onPop) {
   return {
     setExtinguished(value) {
       extinguished = value;
+      view.invalidate();
+    },
+    setDiyasLit(value) {
+      diyaLightingStarted = value ? performance.now() / 1000 : null;
       view.invalidate();
     },
     popBalloon() {

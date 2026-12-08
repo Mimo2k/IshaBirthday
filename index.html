@@ -17,6 +17,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
+  <div id="petal-shower" aria-hidden="true"></div>
   <header class="masthead" id="top">
     <a class="wordmark" href="#top">For Isha<span>.</span></a>
     <nav aria-label="Chapters">
@@ -186,6 +187,7 @@
         <p>I love you, babe. You’re the only person who’s brought happiness back into my life. I started breathing again. Thank you for being by my side through all of it.</p>
         <p>Happy birthday, babe. The show has just started, and there’s a lot to come.</p>
         <p class="signature">Always yours,<br> Your husband</p>
+        <button class="petal-button" id="petal-button" type="button">Send a shower of rose petals</button>
       </article>
     </section>
 
@@ -194,11 +196,15 @@
         <p class="kicker">Our first birthday together</p>
         <h2 id="wish-title">Make a wish, <em>babe.</em></h2>
       </div>
-      <div class="wish-stage" role="img" aria-label="Gold Happy Birthday banner over Isha’s blue and ivory cake, marked 23">
+      <div class="wish-stage" role="img" aria-label="Isha’s blue and ivory cake, marked 23, beneath a gold Happy Birthday banner and surrounded by eight rose diyas">
         <div id="cake-scene" aria-hidden="true">
           <div class="cake-fallback">
             <div class="fallback-arch"></div>
             <div class="fallback-banner">Happy Birthday</div>
+            <div class="fallback-diyas">
+              <span><i></i><i></i><i></i><i></i></span>
+              <span><i></i><i></i><i></i><i></i></span>
+            </div>
             <div class="fallback-cake">
               <span class="fallback-flame"></span>
               <span class="fallback-candle"></span>
@@ -215,6 +221,7 @@
       <div class="wish-copy">
         <button id="wish-button" class="wish-primary" type="button" aria-controls="birthday-reveal">Blow out the candles</button>
         <button id="mic-button" class="wish-secondary" type="button" hidden>Use microphone</button>
+        <button id="diya-button" class="wish-secondary" type="button" aria-pressed="false">Light the diyas</button>
         <button id="pop-button" class="wish-secondary" type="button" hidden>Pop a balloon</button>
       </div>
       <p id="cake-status" class="cake-status" role="status"></p>
