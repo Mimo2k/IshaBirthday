@@ -14,11 +14,17 @@
   <header class="masthead">
     <a class="monogram" href="#top" aria-label="For Isha, back to top">I<span>♡</span></a>
     <nav aria-label="Birthday page"><a href="#letter">The letter</a><a id="memories-link" href="#memories" hidden>Our memories</a></nav>
+    <div class="music">
+      <button id="music-button" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> <span id="music-label">Play music</span></button>
+      <p id="music-status" role="status"></p>
+      <!-- Replace this src with a direct audio URL to change the music. -->
+      <audio id="birthday-music" src="./assets/december-eight.mp3" preload="none" loop></audio>
+    </div>
   </header>
   <main id="top">
     <section class="hero" aria-labelledby="birthday-title">
       <div class="hero-copy">
-        <p class="eyebrow">With all my love</p>
+        <p class="eyebrow"><time datetime="12-08">December 8</time> <span aria-hidden="true">✦</span> For my wife</p>
         <h1 id="birthday-title">Happy birthday,<br><em>Isha.</em></h1>
         <p class="intro">Your first birthday as my wife. My first chance to write you a birthday letter as your husband.</p>
         <a class="button primary" href="#letter">Read my letter <span aria-hidden="true">↘</span></a>
@@ -27,7 +33,7 @@
         <div class="portrait-window" id="portrait">
           <div class="cover-art" aria-hidden="true"><span>♡</span></div>
         </div>
-        <figcaption>For my beautiful wife <span aria-hidden="true">✧</span></figcaption>
+        <figcaption>My beautiful wife <span aria-hidden="true">✧</span></figcaption>
       </figure>
     </section>
     <section class="letter-section" id="letter" aria-labelledby="letter-title">
@@ -42,13 +48,25 @@
     </section>
     <section class="memories" id="memories" aria-labelledby="memories-title" hidden>
       <h2 id="memories-title">A little album of us</h2>
-      <div class="gallery" id="gallery"></div>
+      <div class="chapter">
+        <h3>Our wedding</h3>
+        <div class="gallery" id="wedding-gallery"></div>
+      </div>
+      <div class="chapter">
+        <h3>The little moments</h3>
+        <div class="gallery" id="everyday-gallery"></div>
+      </div>
     </section>
     <section class="wish" aria-labelledby="wish-title">
       <div class="candle" id="candle" aria-hidden="true"><span class="flame"></span></div>
       <h2 id="wish-title">Make a wish, babe.</h2>
       <button class="button primary" id="wish-button" type="button">Blow out the candle</button>
       <p id="wish-message" role="status"></p>
+      <div class="birthday-reveal" id="birthday-reveal" hidden>
+        <span class="reveal-heart" aria-hidden="true">♡</span>
+        <h3>I’d choose you in every lifetime.</h3>
+        <p>And in this one, I get to wake up knowing you’re my wife. Happy birthday, Isha.</p>
+      </div>
       <div id="confetti" aria-hidden="true"></div>
     </section>
   </main>
