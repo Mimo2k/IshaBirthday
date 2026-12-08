@@ -84,7 +84,7 @@ img { max-width: 100%; }
 .hero-next { display: inline-flex; gap: .85rem; align-items: center; margin-top: 1.4rem; }
 .round-arrow { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid #f4e9d78c; border-radius: 50%; font: 1.25rem var(--sans); }
 .hero .cover-photo {
-  position: absolute; right: var(--gutter); top: 6rem; display: grid; place-items: center;
+  display: grid; place-items: center;
   width: 2.75rem; height: 2.75rem; border: 1px solid #f4e9d78c; border-radius: 50%; background: #260b0c80;
 }
 
@@ -157,7 +157,7 @@ figcaption { margin-top: .7rem; color: #704c40; letter-spacing: .1em; }
   position: relative; aspect-ratio: 1.55; width: 100%;
   background: radial-gradient(ellipse at 50% 83%, #6e6d9f38, transparent 56%);
 }
-#cake-scene canvas, #hero-hearts canvas, #chapter-hearts canvas {
+#cake-scene canvas, #bridal-veil canvas, #chapter-hearts canvas, #letter-charm canvas {
   display: block; position: absolute; width: 100%; height: 100%; inset: 0;
 }
 #cake-scene:not(.has-3d) canvas { display: none; }
@@ -278,7 +278,6 @@ dialog button:hover { background: #f4e9d725; }
   .hero-dedication { display: flex; justify-content: space-between; align-items: end; gap: .65rem; text-align: left; }
   .hero-next { margin: 0; gap: .5rem; }
   .round-arrow { width: 2.15rem; height: 2.15rem; }
-  .hero .cover-photo { top: 5.75rem; }
   .chapter-header { grid-template-columns: 1fr; }
   .chapter-header > p:last-child { max-width: 24rem; }
   .portrait-spread { grid-template-columns: 1.07fr .93fr; }
@@ -315,10 +314,20 @@ dialog button:hover { background: #f4e9d725; }
   48% { transform: translate(3%, -5%) rotate(4deg) scale(1.12); opacity: .61; }
   100% { transform: translate(8%, 3%) rotate(9deg) scale(1.08); opacity: .39; }
 }
-#hero-hearts, #chapter-hearts { position: absolute; inset: 0; pointer-events: none; }
-#hero-hearts { opacity: .66; }
-.hero-content, .hero .cover-photo { position: relative; z-index: 1; }
-.hero .cover-photo { position: absolute; }
+#bridal-veil, #chapter-hearts { position: absolute; inset: 0; pointer-events: none; }
+#bridal-veil:not(.has-3d) canvas, #letter-charm:not(.has-3d) canvas { display: none; }
+.hero-content { position: relative; z-index: 1; }
+.hero-tools {
+  position: absolute; z-index: 1; top: 6rem; right: var(--gutter);
+  display: flex; align-items: center; gap: .6rem;
+}
+.hero .cover-photo { position: static; }
+#replay-veil {
+  min-height: 2.75rem; padding: .45rem .75rem; color: var(--cream);
+  border: 1px solid #f4e9d78c; border-radius: 100px; background: #260b0cbb;
+  font: 600 .68rem var(--sans); letter-spacing: .10em; text-transform: uppercase;
+}
+#replay-veil:hover, .hero-tools .cover-photo:hover { background: #4d171ddb; }
 .everyday { position: relative; isolation: isolate; overflow: clip; }
 #chapter-hearts { z-index: -1; opacity: .42; }
 
@@ -345,6 +354,7 @@ dialog button:hover { background: #f4e9d725; }
 }
 @media (max-width: 720px) {
   .wish { padding-inline: max(.7rem, 2vw); }
+  .hero-tools { top: 5.75rem; }
   #cake-scene { aspect-ratio: 1.32; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -362,4 +372,21 @@ dialog button:hover { background: #f4e9d725; }
       to { object-position: 50% 69%; }
     }
   }
+}
+
+.letter-entry {
+  display: flex; align-items: center; justify-content: center; gap: .75rem; width: fit-content;
+  margin: clamp(2.1rem, 5vw, 4rem) auto 0; border-block-end: 1px solid #ddbc9e65; padding-inline: .25rem .7rem;
+  color: var(--cream); font: 500 italic clamp(1.6rem, 3vw, 2.35rem)/1 var(--serif);
+}
+.letter-entry > span:last-child > span { margin-inline-start: .2rem; font: .8em var(--sans); }
+.letter-entry:hover { color: #f5c496; border-color: #f5c496; }
+#letter-charm { position: relative; width: 4rem; height: 4rem; display: grid; place-items: center; color: var(--soft); }
+#letter-charm.has-3d > span { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-header.scroll-visible :is(h2, p) { animation: chapter-heading .85s var(--ease) both; }
+  .chapter-header.scroll-visible h2 { animation-delay: .09s; }
+  .chapter-header.scroll-visible p:last-child { animation-delay: .19s; }
+  @keyframes chapter-heading { from { opacity: 0; transform: translateY(1.25rem); } }
 }

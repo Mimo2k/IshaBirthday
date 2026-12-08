@@ -38,7 +38,7 @@
     <section class="hero" aria-labelledby="birthday-title">
       <img class="hero-image" src="./assets/red-veil.webp" width="1680" height="1120" fetchpriority="high" alt="Isha smiling beneath her red bridal veil">
       <div class="veil-flow" aria-hidden="true"></div>
-      <div id="hero-hearts" aria-hidden="true"></div>
+      <div id="bridal-veil" aria-hidden="true"></div>
       <div class="hero-content">
         <div class="hero-headline">
           <p class="hero-date"><time datetime="12-08">08 December</time></p>
@@ -51,7 +51,10 @@
           </a>
         </div>
       </div>
-      <a class="cover-photo photo-link" href="./assets/red-veil.webp" aria-label="Open cover photo: Isha smiling beneath her red bridal veil" data-caption="Under the red veil"><span aria-hidden="true">+</span></a>
+      <div class="hero-tools">
+        <button id="replay-veil" type="button" hidden>Replay veil</button>
+        <a class="cover-photo photo-link" href="./assets/red-veil.webp" aria-label="Open cover photo: Isha smiling beneath her red bridal veil" data-caption="Under the red veil"><span aria-hidden="true">+</span></a>
+      </div>
     </section>
 
     <section class="wedding section-pad" id="wedding" aria-labelledby="wedding-title">
@@ -143,6 +146,10 @@
           <figcaption>Pretty in pink</figcaption>
         </figure>
       </div>
+      <a class="letter-entry" href="#letter">
+        <span id="letter-charm" aria-hidden="true"><span>♡</span></span>
+        <span>Read my letter <span aria-hidden="true">↓</span></span>
+      </a>
     </section>
 
     <section class="letter-section" id="letter" aria-labelledby="letter-title">

@@ -5,7 +5,7 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const litMaterial = (color, roughness = .38, metalness = 0) =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness });
 
-function makeView(container, scene, camera, worldWidth, worldHeight, update) {
+export function makeView(container, scene, camera, worldWidth, worldHeight, update) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setClearColor(0, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -83,7 +83,7 @@ function heartMesh(material) {
   }), material);
 }
 
-function addLights(scene) {
+export function addLights(scene) {
   scene.add(new THREE.HemisphereLight(0xffecdc, 0x222452, 2.1));
   const key = new THREE.DirectionalLight(0xffdfbd, 3.2);
   key.position.set(-3, 7, 7);
@@ -136,7 +136,7 @@ function ringPositions(radius, height, count, scale, offset = 0) {
   });
 }
 
-function outlineHeart(material, size, x, y, z) {
+export function outlineHeart(material, size, x, y, z) {
   const points = shapeHeart().getPoints(40).map(point => new THREE.Vector3(point.x * size, point.y * size, 0));
   const path = new THREE.CatmullRomCurve3(points.slice(0, -1), true);
   const heart = new THREE.Mesh(new THREE.TubeGeometry(path, 56, .026, 8, true), material);

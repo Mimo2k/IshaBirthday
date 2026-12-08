@@ -209,18 +209,46 @@ window.addEventListener('pagehide', () => {
   if (microphone) stopListening();
 });
 
-function loadHearts(element, blue = false) {
-  activateNear(element, async () => {
-    try {
-      const { createFloatingHearts } = await loadScene();
-      createFloatingHearts(element, blue);
-    } catch {
-      // The native photo and gradient remain visible without WebGL.
-    }
-  });
+const veilContainer = document.querySelector('#bridal-veil');
+const replayVeil = document.querySelector('#replay-veil');
+const charm = document.querySelector('#letter-charm');
+let ornamentModule;
+function loadOrnaments() {
+  ornamentModule ||= import('./veil-3d.js');
+  return ornamentModule;
 }
-loadHearts(document.querySelector('#hero-hearts'));
-loadHearts(document.querySelector('#chapter-hearts'), true);
+
+activateNear(veilContainer, async () => {
+  try {
+    const { createBridalVeil } = await loadOrnaments();
+    const veil = createBridalVeil(veilContainer);
+    const updateReplay = () => { replayVeil.hidden = reducedMotion.matches; };
+    updateReplay();
+    reducedMotion.addEventListener('change', updateReplay);
+    replayVeil.addEventListener('click', () => veil.replay());
+  } catch {
+    // Keep the photo and CSS gradient on devices without WebGL.
+  }
+});
+
+const chapterHearts = document.querySelector('#chapter-hearts');
+activateNear(chapterHearts, async () => {
+  try {
+    const { createFloatingHearts } = await loadScene();
+    createFloatingHearts(chapterHearts, true);
+  } catch {
+    // Chapter content is available without WebGL.
+  }
+});
+
+activateNear(charm, async () => {
+  try {
+    const { createHeartCharm } = await loadOrnaments();
+    createHeartCharm(charm);
+  } catch {
+    // The letter link uses a static heart when WebGL is unavailable.
+  }
+});
 
 activateNear(stage, async () => {
   try {
